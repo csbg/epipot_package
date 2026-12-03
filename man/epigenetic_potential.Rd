@@ -11,6 +11,8 @@ epigenetic_potential(
   atac_counts,
   atac_cell_types,
   atac_samples,
+  TxDb = NULL,
+  annoDb = "org.Hs.eg.db",
   verbose = TRUE
 )
 }
@@ -30,6 +32,15 @@ number of columns in `atac_counts`.}
 
 \item{atac_samples}{A vector with sample names whose length is equal to the
 number of columns in `atac_counts`.}
+
+\item{TxDb}{A `TxDb` or `EnsDb` object with the gene models used for
+annotation. If `NULL` (the default), `EnsDb.Hsapiens.v86` (human, hg38) is
+used. The chromosome names of an `EnsDb` object are converted to the UCSC
+style (e.g., "chr1").}
+
+\item{annoDb}{The name of an `OrgDb` annotation package (such as
+"org.Hs.eg.db" or "org.Mm.eg.db") that is used to map gene IDs to gene
+symbols. It must match the organism of `TxDb`.}
 
 \item{verbose}{If `TRUE`, progress messages are printed.}
 }
