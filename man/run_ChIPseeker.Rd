@@ -4,10 +4,19 @@
 \alias{run_ChIPseeker}
 \title{Run the ChIPseeker algorithm}
 \usage{
-run_ChIPseeker(peaks)
+run_ChIPseeker(peaks, TxDb = NULL, annoDb = "org.Hs.eg.db")
 }
 \arguments{
 \item{peaks}{A character vector with peaks given as "chromosome-start-end".}
+
+\item{TxDb}{A `TxDb` or `EnsDb` object with the gene models used for
+annotation. If `NULL` (the default), `EnsDb.Hsapiens.v86` (human, hg38) is
+used. The chromosome names of an `EnsDb` object are converted to the UCSC
+style (e.g., "chr1").}
+
+\item{annoDb}{The name of an `OrgDb` annotation package (such as
+"org.Hs.eg.db" or "org.Mm.eg.db") that is used to map gene IDs to gene
+symbols. It must match the organism of `TxDb`.}
 }
 \value{
 A data frame with annonated peaks, represented as columns "peak" and

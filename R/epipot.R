@@ -105,6 +105,7 @@ parse_limma_results <- function(limma_fit) {
 #'   number of columns in `atac_counts`.
 #' @param atac_samples A vector with sample names whose length is equal to the
 #'   number of columns in `atac_counts`.
+#' @inheritParams run_ChIPseeker
 #' @param verbose If `TRUE`, progress messages are printed.
 #'
 #' @return A data frame containing, for all cell types (column "cell") and genes
@@ -117,6 +118,8 @@ epigenetic_potential <- function(rna_counts,
                                  atac_counts,
                                  atac_cell_types,
                                  atac_samples,
+                                 TxDb = NULL,
+                                 annoDb = "org.Hs.eg.db",
                                  verbose = TRUE) {
   if (verbose)
     msg <- message
@@ -140,7 +143,7 @@ epigenetic_potential <- function(rna_counts,
   atac_mat_z <- scale_rows(atac_mat_agg)
 
   msg("Annotating peaks in ATAC-seq data ...")
-  atac_mat_z_anno <- annotate_atac_peaks(atac_mat_z)
+  atac_mat_z_anno <- annotate_atac_peaks(atac_mat_z, TxDb = TxDb, annoDb = annoDb)
   merged_mat <- merge_count_matrices(rna_mat_z, atac_mat_z_anno)
 
   msg("Running linear model ...")

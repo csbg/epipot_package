@@ -4,15 +4,35 @@
 \alias{annotate_atac_peaks}
 \title{Annotate an ATAC-seq count matrix with gene names.}
 \usage{
-annotate_atac_peaks(mat)
+annotate_atac_peaks(mat, TxDb = NULL, annoDb = "org.Hs.eg.db")
 }
 \arguments{
 \item{mat}{An ATAC-seq count matrix whose rownames are genomic ranges.}
+
+\item{TxDb}{A `TxDb` or `EnsDb` object with the gene models used for
+annotation. If `NULL` (the default), `EnsDb.Hsapiens.v86` (human, hg38) is
+used. The chromosome names of an `EnsDb` object are converted to the UCSC
+style (e.g., "chr1").}
+
+\item{annoDb}{The name of an `OrgDb` annotation package (such as
+"org.Hs.eg.db" or "org.Mm.eg.db") that is used to map gene IDs to gene
+symbols. It must match the organism of `TxDb`.}
 }
 \value{
 An ATAC-seq whose rownames are gene names. Rows for which no
   annotation could be found are removed.
 }
 \description{
-Annotate an ATAC-seq count matrix with gene names.
+By default, peaks are annotated with human gene models (hg38). For other
+organisms or genome builds, supply matching `TxDb` and `annoDb` arguments.
+}
+\examples{
+\dontrun{
+# mouse (mm10)
+annotate_atac_peaks(
+  atac_mat,
+  TxDb = TxDb.Mmusculus.UCSC.mm10.knownGene::TxDb.Mmusculus.UCSC.mm10.knownGene,
+  annoDb = "org.Mm.eg.db"
+)
+}
 }
